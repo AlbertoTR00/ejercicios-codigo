@@ -1,20 +1,7 @@
 import pygame
 import environment as env
 import numpy as np
-
-# Parametros
-margen = 5
-offset = 1
-fps = 60
-player_size = 15
-colors = {
-        0: (255, 255, 255),  # Espacio vacío - blanco
-        1: (100, 100, 100),  # Pared - gris
-        2: (0, 255, 0),      # Punto de inicio - verde
-        3: (255, 0, 0),      # Punto de meta - rojo
-        4: (0, 0, 100)       # Jugador - azul
-    }
-rect_size = 50
+import gui
 
 #Inicialización de Pygame
 pygame.init()
@@ -26,18 +13,7 @@ running = True
 #####################################
 # Funciones auxiliares
 #####################################
-def draw_laberinto(screen, laberinto, rect_size):
-    for row_idx, row in enumerate(laberinto.map):
-        for col_idx, cell in enumerate(row):
-            if cell == 4:
-                continue
-            color = colors.get(cell, (255, 255, 255))
-            pygame.draw.rect(screen, color, (col_idx * rect_size, row_idx * rect_size, rect_size, rect_size))
-            pygame.draw.rect(screen, (0, 0, 0), (col_idx * rect_size, row_idx * rect_size, rect_size, rect_size), 1)  # Dibujar borde negro alrededor de cada celda
 
-def draw_player(screen, player_row, player_col, rect_size):
-    radius = rect_size // 2
-    pygame.draw.circle(screen, colors[4], (player_col * rect_size + radius, player_row * rect_size + radius), radius*0.5)
 
 
 #Inicialización del juego
@@ -70,12 +46,12 @@ while running:
 
     # El juego va aqui
     #####################################################################
-    draw_laberinto(screen, env_instance.laberinto, rect_size)
-    draw_player(screen, *player_pos , rect_size)
+    
+    gui.draw_dashboard(screen, env_instance.laberinto, player_pos, env_instance.get_steps(), reward_acc, clock.get_fps())
 
     #####################################################################
 
     pygame.display.flip()
-    clock.tick(fps)
+    clock.tick(gui.fps)
 
 pygame.quit()
