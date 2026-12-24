@@ -69,7 +69,7 @@ def _draw_button(screen, label, rect, background, color):
     pygame.draw.rect(screen, background, rect, border_radius=6)
     _draw_text(screen, label, 14, color, *pygame.Rect(rect).center, align="center")
 
-def _draw_panel(screen, player_pos, steps, reward):
+def _draw_panel(screen, player_pos, steps, reward, episode):
     panel = pygame.Rect(480, 88, 296, 440)
     pygame.draw.rect(screen, g_palette["panel"], panel, border_radius=10)
     pygame.draw.rect(screen, g_palette["borde"], panel, width=1, border_radius=10)
@@ -80,7 +80,7 @@ def _draw_panel(screen, player_pos, steps, reward):
         reward_color = g_palette["error"]
     elif reward > 0:
         reward_color = g_palette["exito"]
-    _draw_card(screen, "EPISODIO", "--", 494, 132, g_palette["texto"])
+    _draw_card(screen, "EPISODIO", str(episode), 494, 132, g_palette["texto"])
     _draw_card(screen, "MOVIMIENTOS", str(steps), 630, 132, g_palette["texto"])
     _draw_card(screen, "RECOMPENSA", f"{reward:.2f}", 494, 209, reward_color)
     _draw_card(screen, "MEJOR RESULTADO", "--", 630, 209, g_palette["texto"])
@@ -97,11 +97,11 @@ def _draw_panel(screen, player_pos, steps, reward):
     _draw_button(screen, "Entrenar agente", (494, 457, 264, 38), g_palette["boton"], g_palette["texto"])
     _draw_text(screen, "Q-Learning · Pendiente", 11, g_palette["secundario"], 626, 510, align="center")
 
-def draw_dashboard(screen, laberinto, player_pos, steps, reward, current_fps):
+def draw_dashboard(screen, laberinto, player_pos, steps, reward, current_fps, episode):
     screen.fill(g_palette["fondo"])
     _draw_header(screen)
     _draw_laberinto(screen, laberinto)
     _draw_player(screen, player_pos)
-    _draw_panel(screen, player_pos, steps, reward)
+    _draw_panel(screen, player_pos, steps, reward, episode)
     _draw_text(screen, "RL MAZE v0.1", 11, g_palette["secundario"], 24, 553)
     _draw_text(screen, f"{current_fps:.0f} FPS", 11, g_palette["secundario"], 776, 553, align="topright")
